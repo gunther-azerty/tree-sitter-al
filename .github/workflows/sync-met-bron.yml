@@ -1,0 +1,16 @@
+# Houdt deze fork elke nacht gelijk met SShadowS/tree-sitter-al.
+# Geen force: herschrijft of wist de bron zijn geschiedenis, dan faalt de sync en blijft deze fork zoals hij was.
+name: Sync met bron
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh repo sync "$GITHUB_REPOSITORY" --branch main
+        env:
+          GH_TOKEN: ${{ github.token }}
